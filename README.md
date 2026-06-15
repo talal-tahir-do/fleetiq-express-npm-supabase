@@ -67,4 +67,4 @@ NODE_ENV=production
 | Email | Password | Role |
 |-------|----------|------|
 | admin@fleetiq.com | password123 | admin |
-| manager@fleetiq.com | password123 | manager |
+| manager@fleetiq.com | password123 | manager |   
