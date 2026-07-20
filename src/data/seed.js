@@ -1,11 +1,12 @@
-const { v4: uuidv4 } = require("uuid");
-
+// Demo data generator — consumed by scripts/seed-supabase.js to populate the
+// Supabase tables. Routes read/write Supabase directly, not this module.
 const DEMO_PW_HASH = "$2a$10$KtwLKr7Jr/JJUk3/SCtYieCA0UTIeAdzwZiKacrU6zOcZCG7YXr0W";
 
+// No `id` here — the users table generates one (gen_random_uuid()) on insert.
 exports.USERS = [
-  { id: uuidv4(), email: "admin@fleetiq.com", password: DEMO_PW_HASH, role: "admin", name: "Fleet Admin" },
-  { id: uuidv4(), email: "manager@fleetiq.com", password: DEMO_PW_HASH, role: "manager", name: "Sarah Manager" },
-  { id: uuidv4(), email: "dispatcher@fleetiq.com", password: DEMO_PW_HASH, role: "viewer", name: "Ops Dispatcher" },
+  { email: "admin@fleetiq.com", password: DEMO_PW_HASH, role: "admin", name: "Fleet Admin" },
+  { email: "manager@fleetiq.com", password: DEMO_PW_HASH, role: "manager", name: "Sarah Manager" },
+  { email: "dispatcher@fleetiq.com", password: DEMO_PW_HASH, role: "viewer", name: "Ops Dispatcher" },
 ];
 
 const FIRST_NAMES = [

@@ -1,8 +1,16 @@
 # FleetIQ — Fleet Tracker API
-**Stack:** Express 4 · Socket.io · JWT · bcryptjs · npm
+**Stack:** Express 4 · Socket.io · Supabase (Postgres) · JWT · bcryptjs · npm
 
 ## What It Does
-REST API for real-time fleet vehicle tracking. Authenticated endpoints for vehicle CRUD, driver management, alerts, and metrics. Socket.io broadcasts live GPS coordinates every 2 seconds to connected clients.
+REST API for real-time fleet vehicle tracking. Authenticated endpoints for vehicle CRUD, driver management, alerts, and metrics, all backed by Supabase (Postgres). Socket.io broadcasts live GPS coordinates every 2 seconds to connected clients, persisting each simulated movement back to the database.
+
+## Database (Supabase)
+1. Create a project at [supabase.com](https://supabase.com).
+2. Run `supabase/migrations/0001_init.sql` against it — paste it into the Supabase SQL editor, or with the Supabase CLI: `supabase link` then `supabase db push`.
+3. Copy `.env.example` to `.env` and fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API in the Supabase dashboard).
+4. Seed demo data: `npm run db:seed` (populates vehicles, drivers, trips, alerts, geofences, maintenance jobs, and the three demo users from `src/data/seed.js`).
+
+The API talks to Supabase with the service role key from `src/lib/supabaseClient.js`, which bypasses Row Level Security — appropriate for this trusted backend, not for a browser client.
 
 ## Entry File
 `src/server.js` — runs `server.listen(PORT)`
@@ -37,6 +45,9 @@ Connect to the server and emit `subscribe:fleet` to join the GPS room. Listen fo
 # Install
 npm install
 
+# Seed the Supabase database with demo data (run once, after applying the migration)
+npm run db:seed
+
 # Development with auto-reload (http://localhost:4000)
 npm run dev
 
@@ -53,7 +64,7 @@ npm test
 
 ## Production Notes
 - Set a strong `JWT_SECRET` in `.env` — never use the default in production
-- Data is in-memory (seed.js) — replace with a real database (PostgreSQL, MongoDB) for production
+- Use a dedicated Supabase project (not a shared dev project) and keep the service role key out of source control
 - Add `pm2` for process management: `pm2 start src/server.js --name fleetiq`
 
 ## Environment Variables
@@ -61,6 +72,8 @@ npm test
 PORT=4000
 JWT_SECRET=your-strong-secret-here
 NODE_ENV=production
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ```
 
 ## Demo Credentials
